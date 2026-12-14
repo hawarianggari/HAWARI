@@ -1,0 +1,41 @@
+# Konfigurasi pembacaan CSV
+reset
+set datafile separator ","
+set encoding utf8
+set key top right box
+set grid
+
+# --- 1. Tampilkan di jendela layar (qt) agar langsung terlihat ---
+set terminal qt size 1000,600
+set title "Kecepatan Sudut (omega) & Torsi Rotasi (T_rot) vs Waktu (t)"
+set xlabel "Waktu, t (s)"
+set ylabel "Kecepatan Sudut, omega (rad/s)"
+set y2label "Torsi Rotasi, T_rot (J)"
+set ytics nomirror
+set y2tics
+
+plot "hasil_simulasi_slider_crank.csv" using 1:4 every ::1 with linespoints pt 7 lw 2 title "omega (rad/s)" axes x1y1, \
+     "hasil_simulasi_slider_crank.csv" using 1:6 every ::1 with linespoints pt 9 lw 2 title "T_rot (J)" axes x1y2
+
+# --- 2. Simpan ke file PNG ---
+set terminal pngcairo size 1000,650 enhanced font "Arial,11"
+set output "grafik_kinematika_slider_crank.png"
+set title "Kinematika Mekanisme Slider-Crank terhadap Waktu"
+set ylabel "Kecepatan Sudut, omega (rad/s)"
+set y2label "Percepatan Sudut, alpha (rad/s^2)"
+
+plot "hasil_simulasi_slider_crank.csv" using 1:4 every ::1 with linespoints pt 7 lw 2 title "omega (rad/s)" axes x1y1, \
+     "hasil_simulasi_slider_crank.csv" using 1:5 every ::1 with linespoints pt 5 lw 2 title "alpha (rad/s^2)" axes x1y2
+
+unset output
+
+set output "grafik_dinamika_slider_crank.png"
+set title "Dinamika Mekanisme Slider-Crank terhadap Waktu"
+set ylabel "Torsi Rotasi, T_rot (J)"
+set y2label "Inersia Ekuivalen, I_eq (kg.m^2)"
+
+plot "hasil_simulasi_slider_crank.csv" using 1:6 every ::1 with linespoints pt 9 lw 2 title "T_rot (J)" axes x1y1, \
+     "hasil_simulasi_slider_crank.csv" using 1:3 every ::1 with linespoints pt 11 lw 2 title "I_eq (kg.m^2)" axes x1y2
+
+unset output
+set terminal qt
